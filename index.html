@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Mensagens de Venda para WhatsApp</title>
+  <meta name="description" content="Crie mensagens prontas para vender pelo WhatsApp em segundos. Escolha o tipo de oferta, preencha os detalhes e copie a mensagem.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gerador de Mensagens de Venda para WhatsApp">
+  <meta property="og:description" content="Crie mensagens prontas para vender pelo WhatsApp em segundos. Simples, rápido e grátis.">
+  <meta name="twitter:card" content="summary">
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --green: #1f8f5f;
+      --green-dark: #16734c;
+      --line: #e5e7eb;
+      --soft: #eef8f3;
+      --warn: #fff8e6;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(180deg, #eef7f2 0%, var(--bg) 220px);
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+    .hero {
+      padding: 28px 8px 10px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: #e7f5ee;
+      color: var(--green-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-family: Arial, Helvetica, sans-serif;
+      letter-spacing: 0.2px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.1;
+      font-weight: 700;
+    }
+    .sub {
+      margin: 0 auto;
+      max-width: 700px;
+      color: #4b5563;
+      font-size: 18px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(31,41,55,0.05);
+    }
+    h2 {
+      margin: 0 0 6px;
+      font-size: 24px;
+    }
+    .hint {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 14px 0 6px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #fff;
+      color: var(--ink);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #cfe9dc;
+      border-color: #7fc3a3;
+    }
+    textarea { min-height: 96px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .primary { background: var(--green); color: #fff; }
+    .primary:hover { background: var(--green-dark); }
+    .secondary { background: #eef2f1; color: #29423a; }
+    .secondary:hover { background: #e3ece9; }
+    .output {
+      background: #fbfefd;
+      border: 1px solid #d7e8df;
+      border-radius: 12px;
+      padding: 16px;
+      min-height: 260px;
+      white-space: pre-wrap;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .status {
+      margin-top: 10px;
+      min-height: 20px;
+      color: var(--green-dark);
+      font-size: 13px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .tips {
+      margin-top: 20px;
+      padding: 16px 18px;
+      background: var(--warn);
+      border: 1px solid #f3e3a2;
+      border-radius: 12px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      color: #5f4f10;
+    }
+    .tips ul { margin: 8px 0 0 18px; padding: 0; }
+    .support {
+      margin-top: 20px;
+      padding: 18px;
+      background: var(--soft);
+      border: 1px solid #cfe5d9;
+      border-radius: 12px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .support h3 { margin: 0 0 6px; font-size: 17px; color: #1f5a43; }
+    .support p { margin: 0 0 10px; font-size: 14px; color: #35584b; }
+    .wallet {
+      background: #fff;
+      border: 1px dashed #9bc7b1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      word-break: break-all;
+      color: #375149;
+    }
+    .small { font-size: 12px; color: #6b7280; margin-top: 8px; }
+    footer {
+      margin-top: 26px;
+      text-align: center;
+      color: #6b7280;
+      font-size: 13px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+      .row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="badge">Ferramenta grátis para quem vende</div>
+      <h1>Mensagens de venda prontas em segundos</h1>
+      <p class="sub">Preencha os detalhes do seu produto ou serviço e copie uma mensagem clara para enviar no WhatsApp, no Instagram ou por DM.</p>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Monte sua oferta</h2>
+        <p class="hint">Quanto mais específico, melhor a mensagem.</p>
+
+        <label for="tipo">Tipo de mensagem</label>
+        <select id="tipo">
+          <option value="primeiro">Primeiro contato</option>
+          <option value="oferta">Oferta com preço</option>
+          <option value="followup">Cobrança leve (follow-up)</option>
+          <option value="escassez">Últimas vagas / urgência</option>
+          <option value="prova">Prova social / recomendação</option>
+        </select>
+
+        <label for="produto">O que você está vendendo</label>
+        <input id="produto" type="text" placeholder="Ex.: marmitas fitness, design de logo, aula particular">
+
+        <div class="row">
+          <div>
+            <label for="publico">Para quem</label>
+            <input id="publico" type="text" placeholder="Ex.: donos de loja, mães, estudantes">
+          </div>
+          <div>
+            <label for="preco">Preço (opcional)</label>
+            <input id="preco" type="text" placeholder="Ex.: R$ 49, 2 por R$ 30">
+          </div>
+        </div>
+
+        <label for="beneficio">Principal benefício</label>
+        <input id="beneficio" type="text" placeholder="Ex.: economiza tempo, fica mais bonito, chega rápido">
+
+        <label for="diferencial">Diferencial ou prova (opcional)</label>
+        <input id="diferencial" type="text" placeholder="Ex.: entrega hoje, 20 clientes atendidos, garantia de 7 dias">
+
+        <label for="cta">Ação que a pessoa deve fazer</label>
+        <input id="cta" type="text" placeholder="Ex.: me chama aqui, responde com 'quero', clica no link">
+
+        <div class="actions">
+          <button class="primary" id="gerar" type="button">Gerar mensagem</button>
+          <button class="secondary" id="limpar" type="button">Limpar</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Sua mensagem</h2>
+        <p class="hint">Revise, ajuste o tom se quiser e copie.</p>
+        <div id="saida" class="output" aria-live="polite">Sua mensagem vai aparecer aqui.</div>
+        <div class="actions">
+          <button class="primary" id="copiar" type="button">Copiar mensagem</button>
+          <button class="secondary" id="variar" type="button">Gerar outra versão</button>
+        </div>
+        <div id="status" class="status"></div>
+
+        <div class="tips">
+          <strong>Dicas rápidas para vender mais:</strong>
+          <ul>
+            <li>Fale de um benefício claro, não só das características.</li>
+            <li>Use uma só chamada para ação (uma coisa para a pessoa fazer).</li>
+            <li>Personalize a primeira linha com o nome da pessoa quando puder.</li>
+          </ul>
+        </div>
+
+        <div class="support">
+          <h3>Apoie esta ferramenta</h3>
+          <p>Se ela te ajudou a fechar uma venda, você pode mandar uma gorjeta em cripto (USDT ou ETH).</p>
+          <div class="wallet" id="wallet">Endereço da carteira: em breve (peça ao criador para adicionar)</div>
+          <div class="small">Dica: substitua este texto pelo seu endereço público de carteira quando tiver um.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Feito para ajudar pequenos vendedores a escrever mais rápido e vender melhor.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var variante = 0;
+
+      function v(id) {
+        return document.getElementById(id).value.trim();
+      }
+
+      function montar() {
+        var tipo = v('tipo');
+        var produto = v('produto') || 'meu serviço';
+        var publico = v('publico');
+        var preco = v('preco');
+        var beneficio = v('beneficio');
+        var diferencial = v('diferencial');
+        var cta = v('cta') || 'me responde por aqui';
+        var para = publico ? ' para ' + publico : '';
+        var precoTxt = preco ? ' por ' + preco : '';
+        var benTxt = beneficio ? ' ' + beneficio.charAt(0).toLowerCase() + beneficio.slice(1) : '';
+        var difTxt = diferencial ? ' ' + diferencial + '.' : '';
+        var msg = '';
+
+        if (tipo === 'primeiro') {
+          var a = [
+            'Oi! Tudo bem? Eu trabalho com ' + produto + para + ' e achei que podia te ajudar.' + (beneficio ? ' O principal ganho é: ' + beneficio + '.' : '') + difTxt + ' Se fizer sentido, ' + cta + '.',
+            'Oi! Posso te fazer uma sugestão rápida? Eu ofereço ' + produto + para + precoTxt + '.' + (beneficio ? ' Ajuda você a ' + benTxt + '.' : '') + difTxt + ' Quer que eu te explique? ' + cta.charAt(0).toUpperCase() + cta.slice(1) + '.'
+          ];
+          msg = a[variante % a.length];
+        } else if (tipo === 'oferta') {
+          var b = [
+            'Oi! Tenho uma oferta de ' + produto + para + precoTxt + '.' + (beneficio ? ' Ideal para quem quer ' + benTxt + '.' : '') + difTxt + ' Se quiser aproveitar, ' + cta + '.',
+            'Olha essa oportunidade: ' + produto + precoTxt + '.' + (beneficio ? ' Você ganha ' + benTxt + '.' : '') + difTxt + ' Para garantir, ' + cta + '.'
+          ];
+          msg = b[variante % b.length];
+        } else if (tipo === 'followup') {
+          var c = [
+            'Oi! Passando aqui rapidinho para saber se você viu minha mensagem sobre ' + produto + '.' + (beneficio ? ' Pode ser uma boa para ' + benTxt + '.' : '') + ' Se ainda tiver interesse, ' + cta + '.',
+            'Oi, tudo certo? Só retomando o assunto: tenho ' + produto + para + precoTxt + '.' + difTxt + ' Quer que eu reserve para você? ' + cta.charAt(0).toUpperCase() + cta.slice(1) + '.'
+          ];
+          msg = c[variante % c.length];
+        } else if (tipo === 'escassez') {
+          var d = [
+            'Oi! Aviso rápido: restam poucas vagas para ' + produto + precoTxt + '.' + (beneficio ? ' É uma boa chance de ' + benTxt + '.' : '') + difTxt + ' Se quiser garantir a sua, ' + cta + '.',
+            'Última chamada para ' + produto + para + precoTxt + '.' + (beneficio ? ' Quem pegar agora consegue ' + benTxt + '.' : '') + difTxt + ' Para não ficar de fora, ' + cta + '.'
+          ];
+          msg = d[variante % d.length];
+        } else if (tipo === 'prova') {
+          var e = [
+            'Oi! Muitas pessoas' + (publico ? ' (' + publico + ')' : '') + ' já escolheram ' + produto + (diferencial ? ' — ' + diferencial.toLowerCase() : '') + '.' + (beneficio ? ' O resultado mais comum: ' + benTxt + '.' : '') + ' Se quiser o mesmo, ' + cta + '.',
+            'Oi! Quem já experimentou ' + produto + ' recomenda.' + difTxt + (beneficio ? ' O ponto forte é ' + benTxt + '.' : '') + ' Quer testar também? ' + cta.charAt(0).toUpperCase() + cta.slice(1) + '.'
+          ];
+          msg = e[variante % e.length];
+        }
+
+        return msg.replace(/\s+/g, ' ').replace(' .', '.').trim();
+      }
+
+      function mostrar() {
+        document.getElementById('saida').textContent = montar();
+        document.getElementById('status').textContent = '';
+      }
+
+      document.getElementById('gerar').addEventListener('click', function () {
+        variante = 0;
+        mostrar();
+      });
+
+      document.getElementById('variar').addEventListener('click', function () {
+        variante += 1;
+        mostrar();
+      });
+
+      document.getElementById('copiar').addEventListener('click', async function () {
+        var texto = document.getElementById('saida').textContent;
+        var status = document.getElementById('status');
+        try {
+          await navigator.clipboard.writeText(texto);
+          status.textContent = 'Mensagem copiada.';
+        } catch (e) {
+          var area = document.createElement('textarea');
+          area.value = texto;
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand('copy');
+          document.body.removeChild(area);
+          status.textContent = 'Mensagem copiada.';
+        }
+      });
+
+      document.getElementById('limpar').addEventListener('click', function () {
+        ['produto','publico','preco','beneficio','diferencial','cta'].forEach(function (id) {
+          document.getElementById(id).value = '';
+        });
+        document.getElementById('tipo').value = 'primeiro';
+        document.getElementById('saida').textContent = 'Sua mensagem vai aparecer aqui.';
+        document.getElementById('status').textContent = '';
+        variante = 0;
+      });
+    })();
+  </script>
+</body>
+</html>
