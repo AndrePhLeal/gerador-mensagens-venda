@@ -11,4 +11,5 @@ https://andrephleal.github.io/gerador-mensagens-venda/
 - Copia a mensagem com 1 clique.
 
 ## Apoio
-Se a ferramenta te ajudar, você pode apoiar com cripto (USDT/ETH). Endereço em breve.
+Se a ferramenta te ajudar, você pode apoiar com cripto:
+- USDT (rede Polygon): `0x9b2a859492f90cbb688eb34eaaef18292c362717`
